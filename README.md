@@ -5,7 +5,7 @@ Building sparse approximate inverse preconditioners for GMRES from a convex LASS
 Presented at the **30th International Conference on Domain Decomposition Methods (DD30)**, in the minisymposium *Numerical Analysis Across a Land of Diversity*, Bogotá, 2026.
 Author: Diego Alejandro Arévalo Arias, Department of Mathematics, Universidad Nacional de Colombia.
 
-📄 [Slides (PDF)](slides.pdf)
+📄 [Slides (PDF)](Slides.pdf)
 
 ## The problem
 
