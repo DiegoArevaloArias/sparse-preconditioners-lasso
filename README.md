@@ -22,7 +22,7 @@ Since $`A^{-1}`$ is usually dense, we need a **sparse** approximation $`M`$.
 Starting from $`r_0 = b - Ax_0`$, GMRES looks for the best approximation in the Krylov subspace
 
 ```math
-\mathcal{K}_m(A, r_0) = \operatorname{span}\{r_0,\ Ar_0,\ \dots,\ A^{m-1}r_0\},
+\mathcal{K}_m(A, r_0) = \mathrm{span}\{r_0,\ Ar_0,\ \dots,\ A^{m-1}r_0\},
 ```
 
 with $`x_m = x_0 + z`$, $`z \in \mathcal{K}_m(A, r_0)`$, minimizing $`\Vert b - Ax_m \Vert_2`$. The Arnoldi process builds an orthonormal basis $`V_m`$ with $`AV_m = V_{m+1}\bar{H}_m`$, where $`\bar{H}_m`$ is upper Hessenberg. The problem then reduces to a small least-squares problem:
@@ -38,7 +38,7 @@ Storage grows as $`O(nm)`$ and orthogonalization as $`O(nm^2)`$, which motivates
 The ideal sparse approximate inverse problem is
 
 ```math
-\min_{M} \ \Vert AM - I \Vert_F^2 \quad \text{s.t.} \quad \operatorname{nnz}(M) \le K ,
+\min_{M} \ \Vert AM - I \Vert_F^2 \quad \text{s.t.} \quad \mathrm{nnz}(M) \le K ,
 ```
 
 which is combinatorial and non-convex. Replacing the nonzero count with the entrywise $`\ell_1`$ norm, $`\Vert M \Vert_1 = \sum_{i,j} \lvert M_{ij} \rvert`$, gives the convex **LASSO formulation**
@@ -82,7 +82,7 @@ whose closed-form solution is the **soft-thresholding operator**
 
 ```math
 z = \frac{S\!\left(A_j^\top r_j,\ \alpha/2\right)}{A_j^\top A_j},
-\qquad S(u, \lambda) = \operatorname{sign}(u)\,\max\left(\lvert u \rvert - \lambda,\ 0\right).
+\qquad S(u, \lambda) = \mathrm{sign}(u)\,\max\left(\lvert u \rvert - \lambda,\ 0\right).
 ```
 
 If the correlation $`A_j^\top r_j`$ is small, the coordinate is set to zero. Each update only costs inner products.
